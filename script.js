@@ -1,3 +1,2 @@
-function showAlert() {
-  alert("Hello! This is our first crypto alert 🚨");
-}
+// Later we will add alerts & real data here
+console.log("App loaded successfully ✅");

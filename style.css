@@ -1,21 +1,30 @@
 body {
   font-family: Arial, sans-serif;
-  background-color: #383a53;
-  color: #a0ee7b;
+  background: #222e47;
+  color: #f19191;
   text-align: center;
   padding: 20px;
 }
 
-button {
-  background: #1db954;
-  border: none;
-  padding: 10px 20px;
-  color: white;
-  font-size: 18px;
-  cursor: pointer;
-  border-radius: 80px;
+/* Grid for coin cards */
+.coin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
-button:hover {
-  background: #c2890e;
+/* Each coin card */
+.coin-card {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  padding: 15px;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.coin-card:hover {
+  transform: scale(1.15);
+  background: #222;
 }
