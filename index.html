@@ -8,21 +8,23 @@
 </head>
 <body>
   <h1>Crypto Alert App</h1>
-  <p>Track top 10 coins and set alerts 🚀</p>
+  <p style="text-align:center;">Track top 10 coins 🚀</p>
 
-  <div class="coin-grid">
-    <div class="coin-card">Bitcoin (BTC)</div>
-    <div class="coin-card">Ethereum (ETH)</div>
-    <div class="coin-card">Binance Coin (BNB)</div>
-    <div class="coin-card">Solana (SOL)</div>
-    <div class="coin-card">XRP</div>
-    <div class="coin-card">Cardano (ADA)</div>
-    <div class="coin-card">Dogecoin (DOGE)</div>
-    <div class="coin-card">Polkadot (DOT)</div>
-    <div class="coin-card">Polygon (MATIC)</div>
-    <div class="coin-card">Litecoin (LTC)</div>
+  <div class="coin-list">
+    <div class="coin-card">
+      <h2>BTC</h2>
+      <p>Price: <span id="btc-price">Loading...</span></p>
+      <button onclick="showAlert('BTC')">Set Alert</button>
+    </div>
+    <div class="coin-card">
+      <h2>ETH</h2>
+      <p>Price: <span id="eth-price">Loading...</span></p>
+      <button onclick="showAlert('ETH')">Set Alert</button>
+    </div>
+    <!-- repeat more coins later -->
   </div>
 
   <script src="script.js"></script>
 </body>
+
 </html>

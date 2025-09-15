@@ -1,30 +1,44 @@
 body {
   font-family: Arial, sans-serif;
-  background: #222e47;
-  color: #f19191;
-  text-align: center;
+  background: #f4f6f9;
+  margin: 0;
   padding: 20px;
 }
 
-/* Grid for coin cards */
-.coin-grid {
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.coin-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 15px;
   margin-top: 20px;
 }
 
-/* Each coin card */
 .coin-card {
-  background: #1e1e1e;
-  border: 1px solid #333;
+  background: #fff;
   padding: 15px;
-  border-radius: 10px;
-  transition: transform 0.2s ease;
-  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.2s;
 }
 
 .coin-card:hover {
-  transform: scale(1.15);
-  background: #222;
+  transform: translateY(-5px);
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
 }
