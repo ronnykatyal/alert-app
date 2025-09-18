@@ -1,39 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crypto Alert App</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crypto Alert App — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="notifications"></div>
-  <h1 class="title">Crypto Alert App</h1>
-  <p class="subtitle">Track a couple of coins — set alerts and watch simulated live prices.</p>
+  <!-- Header / App name -->
+  <header class="header">
+    <h1 class="title">Crypto Alert App</h1>
+  </header>
 
-<div class="coin-list">
-    <!-- BTC card -->
-    <div class="coin-card">
-    <h2 class="coin-title">BTC</h2>
-    <p>Price: <span id="btc-price">Loading...</span></p>
-
-    <!-- User input for alert -->
-    <input type="number" id="btc-alert" placeholder="Enter alert price">
-
-    <!-- Button to save alert -->
-    <button class="save-alert" data-symbol="BTC">Save Alert</button>
+  <!-- Ticker (the script duplicates the content for smooth loop) -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <span id="ticker-content"></span>
     </div>
-
-   <div class="coin-card">
-     <h2 class="coin-title">ETH</h2>
-     <p>Price: <span id="eth-price">Loading...</span></p>
-     <input type="number" id="eth-alert" placeholder="Enter alert price">
-     <button class="save-alert" data-symbol="ETH">Save Alert</button>
-    </div>
-    <!-- repeat more coins later -->
   </div>
-   
+
+  <!-- Main grid: center + right -->
+  <main class="main-grid">
+    <!-- Center: form + collapsible alerts + top 10 -->
+    <section class="center">
+      <div class="card form-card">
+        <h2>Create Alert</h2>
+
+        <div class="form-row">
+          <label>Coin
+            <select id="coin-select"></select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Price
+            <input id="price-input" type="number" placeholder="e.g. 45000" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Note
+            <select id="note-select">
+              <option value="">-- choose note (optional) --</option>
+              <option>Support</option>
+              <option>Resistance</option>
+              <option>Fib</option>
+              <option>Watch</option>
+              <option>Max Pain Short</option>
+              <option>Max Pain Long</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Importance
+            <select id="importance">
+              <option value="1">1 — Least</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5 — Most</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <button id="save-alert-btn" class="primary">Save Alert</button>
+        </div>
+      </div>
+
+      <!-- Collapsible: Active alerts grouped by color -->
+      <div class="card collapsible-card">
+        <button class="collapse-toggle" data-target="alerts-body">Active Alerts ▼</button>
+        <div id="alerts-body" class="collapse-body"></div>
+      </div>
+
+      <!-- Bottom: Top 10 tiles -->
+      <div class="card">
+        <h3>Top 10 Cryptos</h3>
+        <div id="top-cryptos" class="top-cryptos"></div>
+      </div>
+    </section>
+
+    <!-- Right: Movers dashboard -->
+    <aside class="right">
+      <div class="card collapsible-card">
+        <button class="collapse-toggle" data-target="movers-body">Movers Dashboard ▼</button>
+        <div id="movers-body" class="collapse-body"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Notifications -->
+  <div id="notifications"></div>
+
   <script src="script.js"></script>
 </body>
-
 </html>
