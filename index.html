@@ -7,23 +7,32 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Crypto Alert App</h1>
-  <p style="text-align:center;">Track top 10 coins 🚀</p>
+  <div id="notifications"></div>
+  <h1 class="title">Crypto Alert App</h1>
+  <p class="subtitle">Track a couple of coins — set alerts and watch simulated live prices.</p>
 
-  <div class="coin-list">
+<div class="coin-list">
+    <!-- BTC card -->
     <div class="coin-card">
-      <h2>BTC</h2>
-      <p>Price: <span id="btc-price">Loading...</span></p>
-      <button onclick="showAlert('BTC')">Set Alert</button>
+    <h2 class="coin-title">BTC</h2>
+    <p>Price: <span id="btc-price">Loading...</span></p>
+
+    <!-- User input for alert -->
+    <input type="number" id="btc-alert" placeholder="Enter alert price">
+
+    <!-- Button to save alert -->
+    <button class="save-alert" data-symbol="BTC">Save Alert</button>
     </div>
-    <div class="coin-card">
-      <h2>ETH</h2>
-      <p>Price: <span id="eth-price">Loading...</span></p>
-      <button onclick="showAlert('ETH')">Set Alert</button>
+
+   <div class="coin-card">
+     <h2 class="coin-title">ETH</h2>
+     <p>Price: <span id="eth-price">Loading...</span></p>
+     <input type="number" id="eth-alert" placeholder="Enter alert price">
+     <button class="save-alert" data-symbol="ETH">Save Alert</button>
     </div>
     <!-- repeat more coins later -->
   </div>
-
+   
   <script src="script.js"></script>
 </body>
 
